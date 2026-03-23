@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme inline {
+    --font-sans:
+        'Pixelify Sans', Instrument Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+.font1 {
+    font-family: 'Press Start 2P';
+}
+.font2 {
+    font-family: 'Google Sans';
+}
+
+.title_style::before {
+    content: '';
+    position: absolute;
+    width: 10%;
+    height: 3px;
+    background-color: #d07011;
+    bottom: -35%;
+    left: 0%;
+}

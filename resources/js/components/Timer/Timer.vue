@@ -8,18 +8,38 @@ const toggleFullscreen = () => {
         document.documentElement.requestFullscreen().catch((err) => {
             console.error(`Error attempting to enable fullscreen: ${err.message}`);
         });
+
         window.scrollTo(0, 0);
         document.body.classList.add('overflow-hidden');
-        document.querySelector('header')!.style.display = 'none';
+
+        const header = document.querySelector('header');
+        if (header) header.style.display = 'none';
     } else {
-        document.exitFullscreen();
-        document.body.classList.remove('overflow-hidden');
-        document.querySelector('header')!.style.display = 'flex';
+        exitFullscreen();
     }
 };
 
+const exitFullscreen = () => {
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    }
+
+    document.body.classList.remove('overflow-hidden');
+
+    const header = document.querySelector('header');
+    if (header) header.style.display = 'flex';
+};
+
 const handleFullscreenChange = () => {
-    isFullscreen.value = !!document.fullscreenElement;
+    const isFs = !!document.fullscreenElement;
+    isFullscreen.value = isFs;
+
+    document.body.classList.toggle('overflow-hidden', isFs);
+
+    const header = document.querySelector('header');
+    if (header) {
+        header.style.display = isFs ? 'none' : 'flex';
+    }
 };
 
 onMounted(() => {
